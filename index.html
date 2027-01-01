@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Template One Departement One Campaign — Unduh Template</title>
+  <title>Template One Department One Campaign — Unduh Template</title>
   <style>
     :root {
       --bg: #0a0f1c;
@@ -27,21 +27,22 @@
     }
     .wrap {
       width: 100%;
-      max-width: 920px;
+      max-width: 1120px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1fr 1.15fr;
       gap: 24px;
       align-items: start;
     }
-    @media (max-width: 800px) {
+    @media (max-width: 860px) {
       .wrap { grid-template-columns: 1fr; }
     }
     .panel {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 20px;
+      padding: 22px;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.38);
+      min-width: 0;
     }
     .preview-box {
       border-radius: 14px;
@@ -56,8 +57,10 @@
     }
     h1 {
       margin: 0 0 8px;
-      font-size: 24px;
+      font-size: clamp(20px, 2.2vw, 26px);
+      line-height: 1.2;
       letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
     }
     p {
       margin: 0 0 18px;
@@ -104,12 +107,12 @@
   <div class="wrap">
     <div class="panel">
       <div class="preview-box">
-        <img id="templateImg" src="template-odoc.jpeg" alt="Template ODOC" />
+        <img id="templateImg" src="template-odoc.jpeg" alt="Template One Department One Campaign" />
       </div>
     </div>
 
     <div class="panel">
-      <h1>Template One Departement One Campaign</h1>
+      <h1>Template One Department One Campaign</h1>
       <p>Unduh file template secara langsung tanpa perlu login.</p>
 
       <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
