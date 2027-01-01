@@ -1,4 +1,4 @@
-html_v2 = """<!DOCTYPE html>
+html_clean = """<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -115,20 +115,6 @@ html_v2 = """<!DOCTYPE html>
       min-height: 18px;
       margin-bottom: 8px;
     }
-    .note {
-      font-size: 12px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
-      margin-top: 6px;
-    }
-    code {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 12px;
-      color: #fff;
-    }
   </style>
 </head>
 <body>
@@ -141,7 +127,7 @@ html_v2 = """<!DOCTYPE html>
 
     <div class="panel">
       <h1>Template ODOC</h1>
-      <p>Unduh file template secara langsung tanpa perlu login. Letakkan <code>index.html</code> dan <code>template-odoc.jpeg</code> di folder yang sama di repository GitHub Pages.</p>
+      <p>Unduh file template secara langsung tanpa perlu login.</p>
 
       <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
 
@@ -155,10 +141,6 @@ html_v2 = """<!DOCTYPE html>
 
       <label for="imgUrl">Sumber gambar (opsional, default: template-odoc.jpeg)</label>
       <input id="imgUrl" type="text" value="template-odoc.jpeg" placeholder="template-odoc.jpeg atau URL publik" />
-
-      <div class="note">
-        <strong>Catatan:</strong> Jika browser memblokir unduhan <code>Blob</code> karena pembatasan CORS/file lokal, skrip otomatis fallback ke link langsung.
-      </div>
     </div>
   </div>
 
@@ -226,7 +208,7 @@ html_v2 = """<!DOCTYPE html>
 </html>
 """
 
-with open("index-v2.html", "w", encoding="utf-8") as f:
-    f.write(html_v2)
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_clean)
 
-print("Saved index-v2.html")
+print("Saved clean index.html")
