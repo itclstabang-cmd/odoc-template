@@ -1,4 +1,4 @@
-html_clean = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -25,42 +25,23 @@ html_clean = """<!DOCTYPE html>
       place-items: center;
       padding: 24px;
     }
-    .wrap {
-      width: 100%;
-      max-width: 920px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: start;
-    }
-    @media (max-width: 800px) {
-      .wrap { grid-template-columns: 1fr; }
-    }
     .panel {
+      width: 100%;
+      max-width: 440px;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 20px;
+      padding: 28px 24px;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.38);
-    }
-    .preview-box {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #070b16;
-    }
-    .preview-box img {
-      display: block;
-      width: 100%;
-      height: auto;
+      text-align: center;
     }
     h1 {
-      margin: 0 0 6px;
-      font-size: 22px;
+      margin: 0 0 8px;
+      font-size: 24px;
       letter-spacing: -0.02em;
     }
     p {
-      margin: 0 0 14px;
+      margin: 0 0 18px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.55;
@@ -71,7 +52,7 @@ html_clean = """<!DOCTYPE html>
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 13px 16px;
+      padding: 14px 16px;
       border-radius: 12px;
       border: 0;
       font-weight: 700;
@@ -91,82 +72,42 @@ html_clean = """<!DOCTYPE html>
       background: rgba(255, 255, 255, 0.08);
       color: var(--text);
       border: 1px solid var(--line);
-      margin-bottom: 14px;
-    }
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #0a0f1c;
-      color: var(--text);
-      font-size: 13px;
-      margin-bottom: 12px;
     }
     .status {
       font-size: 12px;
       color: #ffd54f;
       min-height: 18px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="panel">
-      <div class="preview-box">
-        <img id="templateImg" src="template-odoc.jpeg" alt="Template ODOC" />
-      </div>
-    </div>
+  <div class="panel">
+    <h1>Template ODOC</h1>
+    <p>Unduh file template secara langsung tanpa perlu login.</p>
 
-    <div class="panel">
-      <h1>Template ODOC</h1>
-      <p>Unduh file template secara langsung tanpa perlu login.</p>
+    <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
 
-      <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+    <button id="downloadBtn" class="btn btn-primary" type="button">
+      Download Template ODOC (.jpeg)
+    </button>
 
-      <button id="downloadBtn" class="btn btn-primary" type="button">
-        Download Template ODOC (.jpeg)
-      </button>
-
-      <button id="copyBtn" class="btn btn-secondary" type="button">
-        Salin Link Halaman Ini
-      </button>
-
-      <label for="imgUrl">Sumber gambar (opsional, default: template-odoc.jpeg)</label>
-      <input id="imgUrl" type="text" value="template-odoc.jpeg" placeholder="template-odoc.jpeg atau URL publik" />
-    </div>
+    <button id="copyBtn" class="btn btn-secondary" type="button">
+      Salin Link Halaman Ini
+    </button>
   </div>
 
   <script>
-    const DEFAULT_FILE = "template-odoc.jpeg";
-    const imgEl = document.getElementById("templateImg");
+    const FILE_URL = "template-odoc.jpeg";
     const dlBtn = document.getElementById("downloadBtn");
-    const inputEl = document.getElementById("imgUrl");
     const copyBtn = document.getElementById("copyBtn");
     const statusEl = document.getElementById("statusMsg");
 
-    function getSourceUrl() {
-      return (inputEl.value || "").trim() || DEFAULT_FILE;
-    }
-
-    inputEl.addEventListener("input", () => {
-      imgEl.src = getSourceUrl();
-      statusEl.textContent = "";
-    });
-
     dlBtn.addEventListener("click", async () => {
-      const url = getSourceUrl();
       statusEl.textContent = "Menyiapkan unduhan...";
 
       try {
-        const res = await fetch(url, { mode: "cors" });
+        const res = await fetch(FILE_URL, { mode: "cors" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const blob = await res.blob();
         const blobUrl = URL.createObjectURL(blob);
@@ -182,14 +123,14 @@ html_clean = """<!DOCTYPE html>
         statusEl.textContent = "Unduhan dimulai.";
       } catch {
         const a = document.createElement("a");
-        a.href = url;
+        a.href = FILE_URL;
         a.download = "template-odoc.jpeg";
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         document.body.appendChild(a);
         a.click();
         a.remove();
-        statusEl.textContent = "Membuka sumber file langsung (fallback).";
+        statusEl.textContent = "Membuka sumber file langsung.";
       }
     });
 
@@ -206,9 +147,3 @@ html_clean = """<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_clean)
-
-print("Saved clean index.html")
